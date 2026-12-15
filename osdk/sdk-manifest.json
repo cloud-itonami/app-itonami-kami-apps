@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kami-apps-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKamiApps",
+  "ontologySha256": "110213223622de2c02aec3f3d0519eb379e5b569b734db5646d06719b9abae03",
+  "ontologyMetadataSha256": "c94774e4407d9c95b0b7d8ccb99d4d99df77680e0cef7bc4848151f70f625c03",
+  "sdkTreeSha256": "cace47fb8febea52edc02038e5508a7752341e39ba5aaa9cf88078e7d6088124",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a57dbfa2bc88b889ef54e5032578372c10f1a269b73393d13d2f50a5e17ef6cb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "58e2787666ba4768cf81ea569b735b55342ec9b27fd78e97cf863aabb16fb2e9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9c19ee34d5028eda0c36cb31f07e8b1e05eeba5c09e4f11285e283ec7cd045db"
+    },
+    {
+      "path": "sdk/ontology/actions/deprecateDeploymentSurface.ts",
+      "sha256": "67d1f9fc762a44c5f46d0ced472c600ac4db2b1f1b24f0feab693d9a91f44252"
+    },
+    {
+      "path": "sdk/ontology/actions/enableTerrainStreaming.ts",
+      "sha256": "da59115263ac4d2cd6259476340fd5a1ae30bcf120d164efd29e4b1c60ac65fe"
+    },
+    {
+      "path": "sdk/ontology/actions/lockAnimekaTimelineSheet.ts",
+      "sha256": "7dba62f8e56bda6c618c30b745714ef4664e656c6a118668cd4f4c82cd8f4a45"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteRenderingPipelineTier.ts",
+      "sha256": "2e85e2398adbe250ca86fdb5f68a92c8c2538df6819f0c32419d7be32df3e2e6"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewAppCrate.ts",
+      "sha256": "08986d40e616e84f7e74090bc924e8d46aaac4d985cc52644f04563f987e1f18"
+    },
+    {
+      "path": "sdk/ontology/actions/updateEngineDependencyVersion.ts",
+      "sha256": "8ee18939d9ce51e573af6b45cb0df1975022192da2a46b43afe798e97132dea7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b0f7172327f11d7a9eea0d5fd64f0d64ee99b813c59f6cb3445b2a26411a8648"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "64bd387a52b046b254448058687a9f7001de39acd973d09798fe2d1087ab5ef6"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimekaTimelineSheet.ts",
+      "sha256": "b54c26d3d0ade04ba733ebc9e3d01424973cf687c41f2d673794ead77ef9574d"
+    },
+    {
+      "path": "sdk/ontology/objects/DeploymentSurface.ts",
+      "sha256": "f77a63b49d252a3af009a6379996b98590273e8fabce70495105f4426e0cd21d"
+    },
+    {
+      "path": "sdk/ontology/objects/EngineDependency.ts",
+      "sha256": "63f8e165fb889e3f0b1e7792f956b3e6b8ad61bf8597bc3a0802bfe69abc017a"
+    },
+    {
+      "path": "sdk/ontology/objects/KamiAppCrate.ts",
+      "sha256": "592e1f0f2150223434f4426f0be06cbaca2c4e6505412d7c541d6a8ceaeff243"
+    },
+    {
+      "path": "sdk/ontology/objects/RenderingPipeline.ts",
+      "sha256": "b13c1f98c2b3f438f8dd3655b11d10b5c1ecbf16b0a11bf362cbf5eccf66e00b"
+    },
+    {
+      "path": "sdk/ontology/objects/SpatialTerrainModule.ts",
+      "sha256": "1de7a1c9a26889551c5c22937892086a520844defefa14628478c7dad0279343"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
