@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerNewAppCrate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     crateName: {
       displayName: 'CrateName';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace registerNewAppCrate {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    edition: {
+      displayName: 'Edition';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,16 +65,28 @@ export namespace registerNewAppCrate {
       nullable: true;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastModified: {
+      displayName: 'LastModified';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    purpose: {
-      displayName: 'Purpose';
+    license: {
+      displayName: 'License';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,8 +101,8 @@ export namespace registerNewAppCrate {
       nullable: false;
       type: 'string';
     };
-    workspacePath: {
-      displayName: 'WorkspacePath';
+    workspaceVersion: {
+      displayName: 'WorkspaceVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +110,16 @@ export namespace registerNewAppCrate {
   };
 
   /**
-   * Registers a new Rust crate within the kami-apps workspace as a tracked product app.
+   * Registers a new WASM product app crate into the kami-apps workspace ontology, validating edition and license fields.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly crateName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly edition: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,21 +131,25 @@ export namespace registerNewAppCrate {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly purpose: ActionParam.PrimitiveType<'string'>;
+    readonly license?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly workspacePath: ActionParam.PrimitiveType<'string'>;
+    readonly workspaceVersion: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new Rust crate within the kami-apps workspace as a tracked product app.
+     * Registers a new WASM product app crate into the kami-apps workspace ontology, validating edition and license fields.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerNewAppCrate.Params,
@@ -132,29 +164,33 @@ export namespace registerNewAppCrate {
 }
 
 /**
- * Registers a new Rust crate within the kami-apps workspace as a tracked product app.
+ * Registers a new WASM product app crate into the kami-apps workspace ontology, validating edition and license fields.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} crateName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} edition
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} purpose
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
+ * @param {ActionParam.PrimitiveType<"string">} [license]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} workspacePath
+ * @param {ActionParam.PrimitiveType<"string">} workspaceVersion
  */
 export interface registerNewAppCrate extends ActionDefinition<registerNewAppCrate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerNewAppCrate';
-    description: 'Registers a new Rust crate within the kami-apps workspace as a tracked product app.';
+    description: 'Registers a new WASM product app crate into the kami-apps workspace ontology, validating edition and license fields.';
     displayName: 'Register New App Crate';
     modifiedEntities: {
       KamiAppCrate: {

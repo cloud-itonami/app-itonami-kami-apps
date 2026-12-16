@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RenderingPipeline } from './RenderingPipeline.js';
+import type { KamiAppCrate } from './KamiAppCrate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace SpatialTerrainModule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isStreaming'
-    | 'lodLevel'
+    | 'lastStreamingToggle'
     | 'moduleName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'streamingEnabled'
     | 'tileResolution'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly feedingPipelines: RenderingPipeline.ObjectSet;
+    readonly containingCrate: $SingleLinkAccessor<KamiAppCrate>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +76,33 @@ export namespace SpatialTerrainModule {
     /**
      *   property status: active
      *
-     *   display name: 'IsStreaming'
+     *   display name: 'LastStreamingToggle'
      */
-    readonly isStreaming: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LodLevel'
-     */
-    readonly lodLevel: $PropType['integer'] | undefined;
+    readonly lastStreamingToggle: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ModuleName'
      */
     readonly moduleName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StreamingEnabled'
+     */
+    readonly streamingEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface SpatialTerrainModule extends $ObjectTypeDefinition {
     strictProps: SpatialTerrainModule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SpatialTerrainModule';
-    description: 'A terrain or spatial data module used by maps3d for building, vegetation, and mesh tile generation.';
+    description: 'A sub-module within kami-app-maps3d responsible for a specific spatial rendering concern (buildings, vegetation, gsplat, mesh tiles).';
     displayName: 'Spatial Terrain Module';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface SpatialTerrainModule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      feedingPipelines: $ObjectMetadata.Link<RenderingPipeline, true>;
+      containingCrate: $ObjectMetadata.Link<KamiAppCrate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +211,33 @@ export interface SpatialTerrainModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsStreaming'
+       *   display name: 'LastStreamingToggle'
        */
-      isStreaming: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LodLevel'
-       */
-      lodLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastStreamingToggle: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ModuleName'
        */
       moduleName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StreamingEnabled'
+       */
+      streamingEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

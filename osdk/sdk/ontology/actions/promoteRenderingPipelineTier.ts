@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteRenderingPipelineTier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,28 +41,46 @@ export namespace promoteRenderingPipelineTier {
       nullable: false;
       type: 'string';
     };
+    frameBudgetMs: {
+      displayName: 'FrameBudgetMs';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    performanceTier: {
-      displayName: 'PerformanceTier';
+    isPromoted: {
+      displayName: 'IsPromoted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pipelineTier: {
+      displayName: 'PipelineTier';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    pipelineName: {
-      displayName: 'PipelineName';
+    promotedAt: {
+      displayName: 'PromotedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
-    techniqueCategory: {
-      displayName: 'TechniqueCategory';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -74,9 +98,11 @@ export namespace promoteRenderingPipelineTier {
   };
 
   /**
-   * Elevates the performance classification of a rendering pipeline after optimization.
+   * Advances a rendering pipeline to the next production tier, recording the promotion timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -85,13 +111,19 @@ export namespace promoteRenderingPipelineTier {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly frameBudgetMs: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly performanceTier: ActionParam.PrimitiveType<'string'>;
+    readonly isPromoted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly pipelineName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly techniqueCategory: ActionParam.PrimitiveType<'string'>;
+    readonly pipelineTier: ActionParam.PrimitiveType<'string'>;
+
+    readonly promotedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +133,7 @@ export namespace promoteRenderingPipelineTier {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Elevates the performance classification of a rendering pipeline after optimization.
+     * Advances a rendering pipeline to the next production tier, recording the promotion timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteRenderingPipelineTier.Params,
@@ -116,27 +148,31 @@ export namespace promoteRenderingPipelineTier {
 }
 
 /**
- * Elevates the performance classification of a rendering pipeline after optimization.
+ * Advances a rendering pipeline to the next production tier, recording the promotion timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} frameBudgetMs
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} performanceTier
- * @param {ActionParam.PrimitiveType<"string">} pipelineName
- * @param {ActionParam.PrimitiveType<"string">} techniqueCategory
+ * @param {ActionParam.PrimitiveType<"boolean">} isPromoted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineTier
+ * @param {ActionParam.PrimitiveType<"timestamp">} [promotedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteRenderingPipelineTier extends ActionDefinition<promoteRenderingPipelineTier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteRenderingPipelineTier';
-    description: 'Elevates the performance classification of a rendering pipeline after optimization.';
+    description: 'Advances a rendering pipeline to the next production tier, recording the promotion timestamp.';
     displayName: 'Promote Rendering Pipeline Tier';
     modifiedEntities: {
       RenderingPipeline: {

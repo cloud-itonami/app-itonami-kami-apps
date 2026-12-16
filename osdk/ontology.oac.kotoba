@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.kamiappsproduct.ontology
+(ontology cloud.itonami.kamiappsontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kami-apps")
-  (:iri-base "https://itonami.cloud/ns/kami-apps-product#")
+  (:iri-base "https://itonami.cloud/ns/kami-apps-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kami-apps-product/KamiAppCrate
+  (class :kami-apps-ontology/KamiAppCrate
     (:extends [:kotoba/Resource])
-    (:implements [:kami-apps-product/DomainGovernedArtifact])
-    (:primary-key :kami-apps-product/entityId)
-    (:required [:kami-apps-product/entityId :kami-apps-product/crateName :kami-apps-product/workspacePath :kami-apps-product/purpose :kami-apps-product/isActive :kami-apps-product/lastUpdated])
-    (:invariant "Every KamiAppCrate must have exactly one active DeploymentSurface or be explicitly marked inactive.")
-    (:meaning "Ensures each product app crate is registered with a valid workspace path and purpose before deployment."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-apps-ontology/entityId)
+    (:required [:kami-apps-ontology/entityId :kami-apps-ontology/crateName :kami-apps-ontology/workspaceVersion :kami-apps-ontology/edition :kami-apps-ontology/license :kami-apps-ontology/isActive :kami-apps-ontology/lastModified])
+    (:invariant "Every KamiAppCrate must have a unique crateName and a valid workspaceVersion matching semver.")
+    (:meaning "Governs the lifecycle and registration of WASM product app crates within the workspace."))
 
-  (class :kami-apps-product/DeploymentSurface
+  (class :kami-apps-ontology/DeploymentSurface
     (:extends [:kotoba/Resource])
-    (:implements [:kami-apps-product/DomainGovernedArtifact])
-    (:primary-key :kami-apps-product/entityId)
-    (:required [:kami-apps-product/entityId :kami-apps-product/serviceIdentity :kami-apps-product/status :kami-apps-product/deploymentDate])
-    (:invariant "No EngineDependency may reference a version that diverges from the workspace.dependencies mirror in Cargo.toml.")
-    (:meaning "Guarantees that all engine dependencies resolve to compatible versions within the kami-engine workspace."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-apps-ontology/entityId)
+    (:required [:kami-apps-ontology/entityId :kami-apps-ontology/serviceIdentity :kami-apps-ontology/provisionedAt :kami-apps-ontology/isDecommissioned])
+    (:invariant "A DeploymentSurface with egressPermitted=false must not have any active rendering pipelines promoted.")
+    (:meaning "Enforces the Green-Cross ADR-2608130100 egress posture on deployment surfaces."))
 
-  (class :kami-apps-product/EngineDependency
+  (class :kami-apps-ontology/EngineDependency
     (:extends [:kotoba/Resource])
-    (:implements [:kami-apps-product/DomainGovernedArtifact])
-    (:primary-key :kami-apps-product/entityId)
-    (:required [:kami-apps-product/entityId :kami-apps-product/dependencyName :kami-apps-product/dependencyLevel :kami-apps-product/versionConstraint])
-    (:invariant "An AnimekaTimelineSheet in locked state must have frameCount > 0 and cannot transition back to draft.")
-    (:meaning "Manages the state machine of timeline sheets through draft, review, and locked phases."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-apps-ontology/entityId)
+    (:required [:kami-apps-ontology/entityId :kami-apps-ontology/dependencyName :kami-apps-ontology/versionConstraint :kami-apps-ontology/isWorkspaceMirrored :kami-apps-ontology/lastSyncedAt])
+    (:invariant "An EngineDependency marked isWorkspaceMirrored=true must have a versionConstraint matching the engine workspace entry.")
+    (:meaning "Ensures engine dependency versions stay synchronized with the kami-engine workspace."))
 
-  (class :kami-apps-product/RenderingPipeline
+  (class :kami-apps-ontology/RenderingPipeline
     (:extends [:kotoba/Resource])
-    (:implements [:kami-apps-product/DomainGovernedArtifact])
-    (:primary-key :kami-apps-product/entityId)
-    (:required [:kami-apps-product/entityId :kami-apps-product/pipelineName :kami-apps-product/techniqueCategory :kami-apps-product/performanceTier])
-    (:invariant "A SpatialTerrainModule with isStreaming=true must have lodLevel >= 0 and tileResolution > 0.")
-    (:meaning "Defines the contract for progressive loading of spatial data in the maps3d pipeline."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-apps-ontology/entityId)
+    (:required [:kami-apps-ontology/entityId :kami-apps-ontology/pipelineTier :kami-apps-ontology/isPromoted :kami-apps-ontology/frameBudgetMs :kami-apps-ontology/promotedAt])
+    (:invariant "A RenderingPipeline can only be promoted if its owning KamiAppCrate has isActive=true.")
+    (:meaning "Manages tiered promotion of rendering pipelines from development to production."))
 
-  (class :kami-apps-product/AnimekaTimelineSheet
+  (class :kami-apps-ontology/SpatialTerrainModule
     (:extends [:kotoba/Resource])
-    (:implements [:kami-apps-product/DomainGovernedArtifact])
-    (:primary-key :kami-apps-product/entityId)
-    (:required [:kami-apps-product/entityId :kami-apps-product/sheetType :kami-apps-product/frameCount :kami-apps-product/editorState])
-    (:invariant "A DeploymentSurface with status=compatibility must not have any active KamiAppCrate links pointing to it.")
-    (:meaning "Preserves historical *.etzhayyim.com service identities as compatibility deployment surfaces per ADR-2606011500."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-apps-ontology/entityId)
+    (:required [:kami-apps-ontology/entityId :kami-apps-ontology/moduleName :kami-apps-ontology/streamingEnabled :kami-apps-ontology/tileResolution :kami-apps-ontology/lastStreamingToggle])
+    (:invariant "A SpatialTerrainModule with streamingEnabled=true must have tileResolution > 0.")
+    (:meaning "Guards the spatial terrain module configuration within kami-app-maps3d."))
 
-  (class :kami-apps-product/SpatialTerrainModule
+  (class :kami-apps-ontology/AnimekaTimelineSheet
     (:extends [:kotoba/Resource])
-    (:implements [:kami-apps-product/DomainGovernedArtifact])
-    (:primary-key :kami-apps-product/entityId)
-    (:required [:kami-apps-product/entityId :kami-apps-product/moduleName :kami-apps-product/tileResolution :kami-apps-product/lodLevel :kami-apps-product/isStreaming])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A terrain or spatial data module used by maps3d for building, vegetation, and mesh tile generation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kami-apps-ontology/entityId)
+    (:required [:kami-apps-ontology/entityId :kami-apps-ontology/sheetName :kami-apps-ontology/frameCount :kami-apps-ontology/isLocked :kami-apps-ontology/onionSkinEnabled :kami-apps-ontology/lockedAt])
+    (:invariant "An AnimekaTimelineSheet with isLocked=true must have a non-null lockedAt timestamp.")
+    (:meaning "Enforces edit protection on Animeka timeline sheets once locked."))
 
-  (relation :kami-apps-product/appCrateDeployedOnSurface
-    (:from :kami-apps-product/KamiAppCrate)
-    (:to :kami-apps-product/DeploymentSurface)
-    (:foreign-key :kami-apps-product/entityId))
+  (relation :kami-apps-ontology/deployedOnSurface
+    (:from :kami-apps-ontology/KamiAppCrate)
+    (:to :kami-apps-ontology/DeploymentSurface)
+    (:foreign-key :kami-apps-ontology/entityId))
 
-  (relation :kami-apps-product/appCrateDependsOnEngine
-    (:from :kami-apps-product/KamiAppCrate)
-    (:to :kami-apps-product/EngineDependency)
-    (:foreign-key :kami-apps-product/entityId))
+  (relation :kami-apps-ontology/consumesDependency
+    (:from :kami-apps-ontology/KamiAppCrate)
+    (:to :kami-apps-ontology/EngineDependency)
+    (:foreign-key :kami-apps-ontology/entityId))
 
-  (relation :kami-apps-product/appCrateUsesPipeline
-    (:from :kami-apps-product/KamiAppCrate)
-    (:to :kami-apps-product/RenderingPipeline)
-    (:foreign-key :kami-apps-product/entityId))
+  (relation :kami-apps-ontology/ownsRenderingPipeline
+    (:from :kami-apps-ontology/KamiAppCrate)
+    (:to :kami-apps-ontology/RenderingPipeline)
+    (:foreign-key :kami-apps-ontology/entityId))
 
-  (relation :kami-apps-product/animekaSheetBelongsToApp
-    (:from :kami-apps-product/AnimekaTimelineSheet)
-    (:to :kami-apps-product/KamiAppCrate)
-    (:foreign-key :kami-apps-product/entityId))
+  (relation :kami-apps-ontology/containsTerrainModule
+    (:from :kami-apps-ontology/KamiAppCrate)
+    (:to :kami-apps-ontology/SpatialTerrainModule)
+    (:foreign-key :kami-apps-ontology/entityId))
 
-  (relation :kami-apps-product/terrainModuleFeedsPipeline
-    (:from :kami-apps-product/SpatialTerrainModule)
-    (:to :kami-apps-product/RenderingPipeline)
-    (:foreign-key :kami-apps-product/entityId))
+  (relation :kami-apps-ontology/authoredOnSheet
+    (:from :kami-apps-ontology/KamiAppCrate)
+    (:to :kami-apps-ontology/AnimekaTimelineSheet)
+    (:foreign-key :kami-apps-ontology/entityId))
 
-  (action :kami-apps-product/register-new-app-crate
-    (:target :kami-apps-product/KamiAppCrate)
+  (cross-relation :kami-apps-ontology/kamiAppsOntologyToRepositoryAnchor
+    (:from :kami-apps-ontology/KamiAppCrate)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kami-apps-ontology/repositoryAnchorId))
+
+  (cross-relation :kami-apps-ontology/kamiAppsOntologyToCanonicalParent
+    (:from :kami-apps-ontology/KamiAppCrate)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kami-apps-ontology/canonicalTargetId))
+
+  (action :kami-apps-ontology/register-new-app-crate
+    (:target :kami-apps-ontology/KamiAppCrate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new Rust crate within the kami-apps workspace as a tracked product app."))
+    (:meaning "Registers a new WASM product app crate into the kami-apps workspace ontology, validating edition and license fields."))
 
-  (action :kami-apps-product/deprecate-deployment-surface
-    (:target :kami-apps-product/DeploymentSurface)
+  (action :kami-apps-ontology/deprecate-deployment-surface
+    (:target :kami-apps-ontology/DeploymentSurface)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a service identity as deprecated while preserving compatibility metadata."))
+    (:meaning "Marks a deployment surface as decommissioned and revokes its egress permission per ADR-2608130100."))
 
-  (action :kami-apps-product/update-engine-dependency-version
-    (:target :kami-apps-product/EngineDependency)
+  (action :kami-apps-ontology/promote-rendering-pipeline-tier
+    (:target :kami-apps-ontology/RenderingPipeline)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the version constraint or path for a Kami Engine crate dependency."))
+    (:meaning "Advances a rendering pipeline to the next production tier, recording the promotion timestamp."))
 
-  (action :kami-apps-product/promote-rendering-pipeline-tier
-    (:target :kami-apps-product/RenderingPipeline)
+  (action :kami-apps-ontology/enable-terrain-streaming
+    (:target :kami-apps-ontology/SpatialTerrainModule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Elevates the performance classification of a rendering pipeline after optimization."))
+    (:meaning "Activates terrain streaming for a spatial terrain module within kami-app-maps3d."))
 
-  (action :kami-apps-product/lock-animeka-timeline-sheet
-    (:target :kami-apps-product/AnimekaTimelineSheet)
+  (action :kami-apps-ontology/lock-animeka-timeline-sheet
+    (:target :kami-apps-ontology/AnimekaTimelineSheet)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Transitions an X-sheet or onion-skin timeline from review state to locked for final delivery."))
+    (:meaning "Locks an X-sheet timeline against further edits, preventing onion-skin modifications."))
 
-  (action :kami-apps-product/enable-terrain-streaming
-    (:target :kami-apps-product/SpatialTerrainModule)
+  (action :kami-apps-ontology/update-engine-dependency-version
+    (:target :kami-apps-ontology/EngineDependency)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activates progressive streaming for a spatial terrain module to support large-scale map rendering."))
+    (:meaning "Bumps the version constraint of an engine dependency to align with the kami-engine workspace."))
 
 )

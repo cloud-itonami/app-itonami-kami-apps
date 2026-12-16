@@ -2,7 +2,7 @@
   "actionTypes": {
     "deprecate-deployment-surface": {
       "apiName": "deprecate-deployment-surface",
-      "description": "Marks a service identity as deprecated while preserving compatibility metadata.",
+      "description": "Marks a deployment surface as decommissioned and revokes its egress permission per ADR-2608130100.",
       "displayName": "Deprecate Deployment Surface",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deploymentDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DeploymentDate",
           "required": true,
           "typeClasses": []
         },
@@ -109,21 +109,48 @@
             }
           }
         },
+        "isDecommissioned": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDecommissioned",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "provisionedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProvisionedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "serviceIdentity": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ServiceIdentity",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -151,7 +178,7 @@
     },
     "enable-terrain-streaming": {
       "apiName": "enable-terrain-streaming",
-      "description": "Activates progressive streaming for a spatial terrain module to support large-scale map rendering.",
+      "description": "Activates terrain streaming for a spatial terrain module within kami-app-maps3d.",
       "displayName": "Enable Terrain Streaming",
       "operations": [
         {
@@ -160,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -249,22 +285,13 @@
             }
           }
         },
-        "isStreaming": {
+        "lastStreamingToggle": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsStreaming",
+          "displayName": "LastStreamingToggle",
           "required": false,
-          "typeClasses": []
-        },
-        "lodLevel": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LodLevel",
-          "required": true,
           "typeClasses": []
         },
         "moduleName": {
@@ -273,6 +300,33 @@
           },
           "description": "",
           "displayName": "ModuleName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "streamingEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "StreamingEnabled",
           "required": true,
           "typeClasses": []
         },
@@ -309,7 +363,7 @@
     },
     "lock-animeka-timeline-sheet": {
       "apiName": "lock-animeka-timeline-sheet",
-      "description": "Transitions an X-sheet or onion-skin timeline from review state to locked for final delivery.",
+      "description": "Locks an X-sheet timeline against further edits, preventing onion-skin modifications.",
       "displayName": "Lock Animeka Timeline Sheet",
       "operations": [
         {
@@ -318,21 +372,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "editorState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EditorState",
           "required": true,
           "typeClasses": []
         },
@@ -425,12 +479,57 @@
             }
           }
         },
-        "sheetType": {
+        "isLocked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsLocked",
+          "required": true,
+          "typeClasses": []
+        },
+        "lockedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LockedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "onionSkinEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "OnionSkinEnabled",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SheetType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sheetName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SheetName",
           "required": true,
           "typeClasses": []
         },
@@ -458,7 +557,7 @@
     },
     "promote-rendering-pipeline-tier": {
       "apiName": "promote-rendering-pipeline-tier",
-      "description": "Elevates the performance classification of a rendering pipeline after optimization.",
+      "description": "Advances a rendering pipeline to the next production tier, recording the promotion timestamp.",
       "displayName": "Promote Rendering Pipeline Tier",
       "operations": [
         {
@@ -467,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -521,6 +629,15 @@
             }
           }
         },
+        "frameBudgetMs": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FrameBudgetMs",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -556,31 +673,49 @@
             }
           }
         },
-        "performanceTier": {
+        "isPromoted": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "PerformanceTier",
+          "displayName": "IsPromoted",
           "required": true,
           "typeClasses": []
         },
-        "pipelineName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PipelineName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pipelineTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PipelineTier",
           "required": true,
           "typeClasses": []
         },
-        "techniqueCategory": {
+        "promotedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PromotedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TechniqueCategory",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -607,7 +742,7 @@
     },
     "register-new-app-crate": {
       "apiName": "register-new-app-crate",
-      "description": "Registers a new Rust crate within the kami-apps workspace as a tracked product app.",
+      "description": "Registers a new WASM product app crate into the kami-apps workspace ontology, validating edition and license fields.",
       "displayName": "Register New App Crate",
       "operations": [
         {
@@ -616,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "crateName": {
           "dataType": {
             "type": "string"
@@ -631,6 +775,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "edition": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Edition",
           "required": true,
           "typeClasses": []
         },
@@ -723,22 +876,40 @@
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastModified": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastModified",
           "required": false,
           "typeClasses": []
         },
-        "purpose": {
+        "license": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Purpose",
-          "required": true,
+          "displayName": "License",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -759,12 +930,12 @@
           "required": true,
           "typeClasses": []
         },
-        "workspacePath": {
+        "workspaceVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "WorkspacePath",
+          "displayName": "WorkspaceVersion",
           "required": true,
           "typeClasses": []
         }
@@ -774,7 +945,7 @@
     },
     "update-engine-dependency-version": {
       "apiName": "update-engine-dependency-version",
-      "description": "Updates the version constraint or path for a Kami Engine crate dependency.",
+      "description": "Bumps the version constraint of an engine dependency to align with the kami-engine workspace.",
       "displayName": "Update Engine Dependency Version",
       "operations": [
         {
@@ -783,21 +954,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dependencyLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DependencyLevel",
           "required": true,
           "typeClasses": []
         },
@@ -890,6 +1061,42 @@
             }
           }
         },
+        "isWorkspaceMirrored": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsWorkspaceMirrored",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastSyncedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSyncedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -924,117 +1131,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kami-apps under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AnimekaTimelineSheet": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1043,10 +1242,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "timelineSheets",
-          "cardinality": "MANY",
-          "displayName": "timelineSheets",
-          "linkTypeRid": "ri.AnimekaTimelineSheet.animeka-sheet-belongs-to-app.KamiAppCrate",
+          "apiName": "authoringCrate",
+          "cardinality": "ONE",
+          "displayName": "authoringCrate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KamiAppCrate.authored-on-sheet.AnimekaTimelineSheet",
           "objectTypeApiName": "KamiAppCrate",
           "status": "ACTIVE"
         }
@@ -1055,7 +1255,7 @@
         "aliases": [],
         "apiName": "AnimekaTimelineSheet",
         "datasources": [],
-        "description": "An X-sheet or onion-skin timeline artifact used in the animeka-timeline editor.",
+        "description": "An X-sheet and onion-skin timeline editing surface used by kami-app-animeka-timeline for animation keyframe authoring.",
         "displayName": "Animeka Timeline Sheet",
         "icon": {
           "color": "#2D72D2",
@@ -1065,24 +1265,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.AnimekaTimelineSheet.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AnimekaTimelineSheet.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "editorState": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "EditorState",
-            "rid": "ri.AnimekaTimelineSheet.editorState",
+            "displayName": "CreatedAt",
+            "rid": "ri.AnimekaTimelineSheet.createdAt",
             "status": {
               "type": "active"
             },
@@ -1149,12 +1349,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sheetType": {
+          "isLocked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsLocked",
+            "rid": "ri.AnimekaTimelineSheet.isLocked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lockedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LockedAt",
+            "rid": "ri.AnimekaTimelineSheet.lockedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "onionSkinEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "OnionSkinEnabled",
+            "rid": "ri.AnimekaTimelineSheet.onionSkinEnabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SheetType",
-            "rid": "ri.AnimekaTimelineSheet.sheetType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AnimekaTimelineSheet.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AnimekaTimelineSheet.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sheetName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SheetName",
+            "rid": "ri.AnimekaTimelineSheet.sheetName",
             "status": {
               "type": "active"
             },
@@ -1195,7 +1455,7 @@
     "DeploymentSurface": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1204,11 +1464,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "hostedApps",
+          "apiName": "deployedCrates",
           "cardinality": "ONE",
-          "displayName": "hostedApps",
+          "displayName": "deployedCrates",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KamiAppCrate.app-crate-deployed-on-surface.DeploymentSurface",
+          "linkTypeRid": "ri.KamiAppCrate.deployed-on-surface.DeploymentSurface",
           "objectTypeApiName": "KamiAppCrate",
           "status": "ACTIVE"
         }
@@ -1217,7 +1477,7 @@
         "aliases": [],
         "apiName": "DeploymentSurface",
         "datasources": [],
-        "description": "A historical or current service identity (domain) where a Kami App is deployed.",
+        "description": "A hosted service endpoint (historical *.etzhayyim.com identity) where a Kami App Crate is deployed and served.",
         "displayName": "Deployment Surface",
         "icon": {
           "color": "#2D72D2",
@@ -1227,24 +1487,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.DeploymentSurface.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeploymentSurface.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deploymentDate": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DeploymentDate",
-            "rid": "ri.DeploymentSurface.deploymentDate",
+            "displayName": "CreatedAt",
+            "rid": "ri.DeploymentSurface.createdAt",
             "status": {
               "type": "active"
             },
@@ -1299,24 +1559,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "serviceIdentity": {
+          "isDecommissioned": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ServiceIdentity",
-            "rid": "ri.DeploymentSurface.serviceIdentity",
+            "displayName": "IsDecommissioned",
+            "rid": "ri.DeploymentSurface.isDecommissioned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.DeploymentSurface.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeploymentSurface.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provisionedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProvisionedAt",
+            "rid": "ri.DeploymentSurface.provisionedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeploymentSurface.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceIdentity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceIdentity",
+            "rid": "ri.DeploymentSurface.serviceIdentity",
             "status": {
               "type": "active"
             },
@@ -1357,7 +1653,7 @@
     "EngineDependency": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1366,11 +1662,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "dependentApps",
+          "apiName": "consumingCrates",
           "cardinality": "ONE",
-          "displayName": "dependentApps",
+          "displayName": "consumingCrates",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KamiAppCrate.app-crate-depends-on-engine.EngineDependency",
+          "linkTypeRid": "ri.KamiAppCrate.consumes-dependency.EngineDependency",
           "objectTypeApiName": "KamiAppCrate",
           "status": "ACTIVE"
         }
@@ -1379,7 +1675,7 @@
         "aliases": [],
         "apiName": "EngineDependency",
         "datasources": [],
-        "description": "A Kami Engine crate or module that a product app depends on via path dependency.",
+        "description": "An external or internal crate dependency consumed by a Kami App Crate, tracked for version alignment with the kami-engine workspace.",
         "displayName": "Engine Dependency",
         "icon": {
           "color": "#2D72D2",
@@ -1389,24 +1685,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.EngineDependency.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EngineDependency.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dependencyLevel": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DependencyLevel",
-            "rid": "ri.EngineDependency.dependencyLevel",
+            "displayName": "CreatedAt",
+            "rid": "ri.EngineDependency.createdAt",
             "status": {
               "type": "active"
             },
@@ -1473,6 +1769,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isWorkspaceMirrored": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsWorkspaceMirrored",
+            "rid": "ri.EngineDependency.isWorkspaceMirrored",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSyncedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSyncedAt",
+            "rid": "ri.EngineDependency.lastSyncedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EngineDependency.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EngineDependency.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1519,7 +1863,7 @@
     "KamiAppCrate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1531,15 +1875,15 @@
           "apiName": "deployedSurfaces",
           "cardinality": "MANY",
           "displayName": "deployedSurfaces",
-          "linkTypeRid": "ri.KamiAppCrate.app-crate-deployed-on-surface.DeploymentSurface",
+          "linkTypeRid": "ri.KamiAppCrate.deployed-on-surface.DeploymentSurface",
           "objectTypeApiName": "DeploymentSurface",
           "status": "ACTIVE"
         },
         {
-          "apiName": "engineDependencies",
+          "apiName": "consumedDependencies",
           "cardinality": "MANY",
-          "displayName": "engineDependencies",
-          "linkTypeRid": "ri.KamiAppCrate.app-crate-depends-on-engine.EngineDependency",
+          "displayName": "consumedDependencies",
+          "linkTypeRid": "ri.KamiAppCrate.consumes-dependency.EngineDependency",
           "objectTypeApiName": "EngineDependency",
           "status": "ACTIVE"
         },
@@ -1547,17 +1891,42 @@
           "apiName": "renderingPipelines",
           "cardinality": "MANY",
           "displayName": "renderingPipelines",
-          "linkTypeRid": "ri.KamiAppCrate.app-crate-uses-pipeline.RenderingPipeline",
+          "linkTypeRid": "ri.KamiAppCrate.owns-rendering-pipeline.RenderingPipeline",
           "objectTypeApiName": "RenderingPipeline",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentApp",
-          "cardinality": "ONE",
-          "displayName": "parentApp",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AnimekaTimelineSheet.animeka-sheet-belongs-to-app.KamiAppCrate",
+          "apiName": "terrainModules",
+          "cardinality": "MANY",
+          "displayName": "terrainModules",
+          "linkTypeRid": "ri.KamiAppCrate.contains-terrain-module.SpatialTerrainModule",
+          "objectTypeApiName": "SpatialTerrainModule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "timelineSheets",
+          "cardinality": "MANY",
+          "displayName": "timelineSheets",
+          "linkTypeRid": "ri.KamiAppCrate.authored-on-sheet.AnimekaTimelineSheet",
           "objectTypeApiName": "AnimekaTimelineSheet",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-apps-ontology-to-repository-anchor.KamiAppCrate",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-apps-ontology-to-canonical-parent.KamiAppCrate",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1565,7 +1934,7 @@
         "aliases": [],
         "apiName": "KamiAppCrate",
         "datasources": [],
-        "description": "A Rust crate within the kami-apps workspace that serves as a WASM front-end consuming the Kami Engine.",
+        "description": "A Rust WASM crate within the kami-apps workspace that serves as a product front-end consuming the Kami Engine.",
         "displayName": "Kami App Crate",
         "icon": {
           "color": "#2D72D2",
@@ -1575,6 +1944,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KamiAppCrate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "crateName": {
             "dataType": {
               "type": "string"
@@ -1593,6 +1974,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.KamiAppCrate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "edition": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Edition",
+            "rid": "ri.KamiAppCrate.edition",
             "status": {
               "type": "active"
             },
@@ -1659,24 +2052,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModified": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.KamiAppCrate.lastUpdated",
+            "displayName": "LastModified",
+            "rid": "ri.KamiAppCrate.lastModified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "purpose": {
+          "license": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Purpose",
-            "rid": "ri.KamiAppCrate.purpose",
+            "displayName": "License",
+            "rid": "ri.KamiAppCrate.license",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KamiAppCrate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KamiAppCrate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1707,12 +2124,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "workspacePath": {
+          "workspaceVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WorkspacePath",
-            "rid": "ri.KamiAppCrate.workspacePath",
+            "displayName": "WorkspaceVersion",
+            "rid": "ri.KamiAppCrate.workspaceVersion",
             "status": {
               "type": "active"
             },
@@ -1729,7 +2146,7 @@
     "RenderingPipeline": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1738,21 +2155,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "usedByApps",
+          "apiName": "owningCrate",
           "cardinality": "ONE",
-          "displayName": "usedByApps",
+          "displayName": "owningCrate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KamiAppCrate.app-crate-uses-pipeline.RenderingPipeline",
+          "linkTypeRid": "ri.KamiAppCrate.owns-rendering-pipeline.RenderingPipeline",
           "objectTypeApiName": "KamiAppCrate",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceModules",
-          "cardinality": "ONE",
-          "displayName": "sourceModules",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SpatialTerrainModule.terrain-module-feeds-pipeline.RenderingPipeline",
-          "objectTypeApiName": "SpatialTerrainModule",
           "status": "ACTIVE"
         }
       ],
@@ -1760,7 +2168,7 @@
         "aliases": [],
         "apiName": "RenderingPipeline",
         "datasources": [],
-        "description": "A specific rendering technique or pipeline used within a Kami App (e.g., gsplat, mesh tiles, onion skin).",
+        "description": "A tiered rendering pipeline configuration governing how a Kami App Crate renders its WASM front-end.",
         "displayName": "Rendering Pipeline",
         "icon": {
           "color": "#2D72D2",
@@ -1770,6 +2178,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RenderingPipeline.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1818,6 +2238,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "frameBudgetMs": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FrameBudgetMs",
+            "rid": "ri.RenderingPipeline.frameBudgetMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1830,36 +2262,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "performanceTier": {
+          "isPromoted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PerformanceTier",
-            "rid": "ri.RenderingPipeline.performanceTier",
+            "displayName": "IsPromoted",
+            "rid": "ri.RenderingPipeline.isPromoted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pipelineName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PipelineName",
-            "rid": "ri.RenderingPipeline.pipelineName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RenderingPipeline.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "techniqueCategory": {
+          "pipelineTier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TechniqueCategory",
-            "rid": "ri.RenderingPipeline.techniqueCategory",
+            "displayName": "PipelineTier",
+            "rid": "ri.RenderingPipeline.pipelineTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "promotedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PromotedAt",
+            "rid": "ri.RenderingPipeline.promotedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RenderingPipeline.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1900,7 +2356,7 @@
     "SpatialTerrainModule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1909,11 +2365,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "feedingPipelines",
-          "cardinality": "MANY",
-          "displayName": "feedingPipelines",
-          "linkTypeRid": "ri.SpatialTerrainModule.terrain-module-feeds-pipeline.RenderingPipeline",
-          "objectTypeApiName": "RenderingPipeline",
+          "apiName": "containingCrate",
+          "cardinality": "ONE",
+          "displayName": "containingCrate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KamiAppCrate.contains-terrain-module.SpatialTerrainModule",
+          "objectTypeApiName": "KamiAppCrate",
           "status": "ACTIVE"
         }
       ],
@@ -1921,7 +2378,7 @@
         "aliases": [],
         "apiName": "SpatialTerrainModule",
         "datasources": [],
-        "description": "A terrain or spatial data module used by maps3d for building, vegetation, and mesh tile generation.",
+        "description": "A sub-module within kami-app-maps3d responsible for a specific spatial rendering concern (buildings, vegetation, gsplat, mesh tiles).",
         "displayName": "Spatial Terrain Module",
         "icon": {
           "color": "#2D72D2",
@@ -1931,6 +2388,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SpatialTerrainModule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1991,24 +2460,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStreaming": {
+          "lastStreamingToggle": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsStreaming",
-            "rid": "ri.SpatialTerrainModule.isStreaming",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lodLevel": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "LodLevel",
-            "rid": "ri.SpatialTerrainModule.lodLevel",
+            "displayName": "LastStreamingToggle",
+            "rid": "ri.SpatialTerrainModule.lastStreamingToggle",
             "status": {
               "type": "active"
             },
@@ -2021,6 +2478,42 @@
             },
             "displayName": "ModuleName",
             "rid": "ri.SpatialTerrainModule.moduleName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SpatialTerrainModule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SpatialTerrainModule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "streamingEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "StreamingEnabled",
+            "rid": "ri.SpatialTerrainModule.streamingEnabled",
             "status": {
               "type": "active"
             },
@@ -2069,54 +2562,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiAppsOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiAppsOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-apps-ontology-to-repository-anchor.KamiAppCrate",
+          "objectTypeApiName": "KamiAppCrate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiAppsOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiAppsOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-apps-ontology-to-canonical-parent.KamiAppCrate",
+          "objectTypeApiName": "KamiAppCrate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKamiApps",
-    "description": "Ontology for the Kami Engine reference product apps (BIM, CAD, Live, Maps3D, Animeka Timeline) and their deployment surfaces, engine dependencies, and rendering pipelines.",
-    "displayName": "Kami Apps Product Ontology",
+    "description": "Governed ontology for the kami-apps monorepo tracking WASM product app crates, their deployment surfaces, engine dependencies, rendering pipelines, and spatial terrain modules.",
+    "displayName": "Kami Engine Product Apps Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kami-apps-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

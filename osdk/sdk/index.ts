@@ -15,7 +15,9 @@ export {
   AnimekaTimelineSheet,
   DeploymentSurface,
   EngineDependency,
+  RepositoryAnchor,
   KamiAppCrate,
+  SekaiShushuDomain,
   RenderingPipeline,
   SpatialTerrainModule,
 } from './ontology/objects.js';

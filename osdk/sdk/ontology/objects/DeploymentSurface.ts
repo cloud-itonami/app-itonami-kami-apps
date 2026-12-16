@@ -17,34 +17,37 @@ import type {
 
 export namespace DeploymentSurface {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deploymentDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isDecommissioned'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
+    | 'repositoryAnchorId'
     | 'serviceIdentity'
-    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostedApps: $SingleLinkAccessor<KamiAppCrate>;
+    readonly deployedCrates: $SingleLinkAccessor<KamiAppCrate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentDate'
+     *   display name: 'CreatedAt'
      */
-    readonly deploymentDate: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +75,33 @@ export namespace DeploymentSurface {
     /**
      *   property status: active
      *
-     *   display name: 'ServiceIdentity'
+     *   display name: 'IsDecommissioned'
      */
-    readonly serviceIdentity: $PropType['string'] | undefined;
+    readonly isDecommissioned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvisionedAt'
+     */
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceIdentity'
+     */
+    readonly serviceIdentity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +144,7 @@ export interface DeploymentSurface extends $ObjectTypeDefinition {
     strictProps: DeploymentSurface.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeploymentSurface';
-    description: 'A historical or current service identity (domain) where a Kami App is deployed.';
+    description: 'A hosted service endpoint (historical *.etzhayyim.com identity) where a Kami App Crate is deployed and served.';
     displayName: 'Deployment Surface';
     icon: {
       type: 'blueprint';
@@ -132,13 +153,13 @@ export interface DeploymentSurface extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostedApps: $ObjectMetadata.Link<KamiAppCrate, false>;
+      deployedCrates: $ObjectMetadata.Link<KamiAppCrate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,15 +168,15 @@ export interface DeploymentSurface extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentDate'
+       *   display name: 'CreatedAt'
        */
-      deploymentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +204,33 @@ export interface DeploymentSurface extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ServiceIdentity'
+       *   display name: 'IsDecommissioned'
        */
-      serviceIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      isDecommissioned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'OntologyVerificationState'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvisionedAt'
+       */
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceIdentity'
+       */
+      serviceIdentity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

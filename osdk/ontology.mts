@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kami-apps under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objKamiAppCrate = defineObject({
   apiName: "KamiAppCrate",
   displayName: "Kami App Crate",
   pluralDisplayName: "Kami App Crates",
-  description: "A Rust crate within the kami-apps workspace that serves as a WASM front-end consuming the Kami Engine.",
+  description: "A Rust WASM crate within the kami-apps workspace that serves as a product front-end consuming the Kami Engine.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     crateName: str(),
-    workspacePath: str(),
-    purpose: str(),
+    workspaceVersion: str(),
+    edition: str(),
+    license: str(),
     isActive: bool(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastModified: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,19 +156,22 @@ export const objDeploymentSurface = defineObject({
   apiName: "DeploymentSurface",
   displayName: "Deployment Surface",
   pluralDisplayName: "Deployment Surfaces",
-  description: "A historical or current service identity (domain) where a Kami App is deployed.",
+  description: "A hosted service endpoint (historical *.etzhayyim.com identity) where a Kami App Crate is deployed and served.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     serviceIdentity: str(),
-    status: str(),
-    deploymentDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    provisionedAt: ts(),
+    isDecommissioned: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,19 +181,23 @@ export const objEngineDependency = defineObject({
   apiName: "EngineDependency",
   displayName: "Engine Dependency",
   pluralDisplayName: "Engine Dependencys",
-  description: "A Kami Engine crate or module that a product app depends on via path dependency.",
+  description: "An external or internal crate dependency consumed by a Kami App Crate, tracked for version alignment with the kami-engine workspace.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     dependencyName: str(),
-    dependencyLevel: str(),
     versionConstraint: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isWorkspaceMirrored: bool(),
+    lastSyncedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -152,41 +207,23 @@ export const objRenderingPipeline = defineObject({
   apiName: "RenderingPipeline",
   displayName: "Rendering Pipeline",
   pluralDisplayName: "Rendering Pipelines",
-  description: "A specific rendering technique or pipeline used within a Kami App (e.g., gsplat, mesh tiles, onion skin).",
+  description: "A tiered rendering pipeline configuration governing how a Kami App Crate renders its WASM front-end.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    pipelineName: str(),
-    techniqueCategory: str(),
-    performanceTier: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAnimekaTimelineSheet = defineObject({
-  apiName: "AnimekaTimelineSheet",
-  displayName: "Animeka Timeline Sheet",
-  pluralDisplayName: "Animeka Timeline Sheets",
-  description: "An X-sheet or onion-skin timeline artifact used in the animeka-timeline editor.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sheetType: str(),
-    frameCount: int(),
-    editorState: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    pipelineTier: str(),
+    isPromoted: bool(),
+    frameBudgetMs: dbl(),
+    promotedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -196,27 +233,57 @@ export const objSpatialTerrainModule = defineObject({
   apiName: "SpatialTerrainModule",
   displayName: "Spatial Terrain Module",
   pluralDisplayName: "Spatial Terrain Modules",
-  description: "A terrain or spatial data module used by maps3d for building, vegetation, and mesh tile generation.",
+  description: "A sub-module within kami-app-maps3d responsible for a specific spatial rendering concern (buildings, vegetation, gsplat, mesh tiles).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     moduleName: str(),
+    streamingEnabled: bool(),
     tileResolution: int(),
-    lodLevel: int(),
-    isStreaming: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastStreamingToggle: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkAppCrateDeployedOnSurface = defineLink({
-  apiName: "appCrateDeployedOnSurface",
+export const objAnimekaTimelineSheet = defineObject({
+  apiName: "AnimekaTimelineSheet",
+  displayName: "Animeka Timeline Sheet",
+  pluralDisplayName: "Animeka Timeline Sheets",
+  description: "An X-sheet and onion-skin timeline editing surface used by kami-app-animeka-timeline for animation keyframe authoring.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sheetName: str(),
+    frameCount: int(),
+    isLocked: bool(),
+    onionSkinEnabled: bool(),
+    lockedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkDeployedOnSurface = defineLink({
+  apiName: "deployedOnSurface",
   one: {
     object: objKamiAppCrate,
     metadata: {
@@ -229,40 +296,40 @@ export const linkAppCrateDeployedOnSurface = defineLink({
   toMany: {
     object: objDeploymentSurface,
     metadata: {
-      apiName: "hostedApps",
-      displayName: "hostedApps",
-      pluralDisplayName: "hostedApps",
+      apiName: "deployedCrates",
+      displayName: "deployedCrates",
+      pluralDisplayName: "deployedCrates",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAppCrateDependsOnEngine = defineLink({
-  apiName: "appCrateDependsOnEngine",
+export const linkConsumesDependency = defineLink({
+  apiName: "consumesDependency",
   one: {
     object: objKamiAppCrate,
     metadata: {
-      apiName: "engineDependencies",
-      displayName: "engineDependencies",
-      pluralDisplayName: "engineDependencies",
+      apiName: "consumedDependencies",
+      displayName: "consumedDependencies",
+      pluralDisplayName: "consumedDependencies",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objEngineDependency,
     metadata: {
-      apiName: "dependentApps",
-      displayName: "dependentApps",
-      pluralDisplayName: "dependentApps",
+      apiName: "consumingCrates",
+      displayName: "consumingCrates",
+      pluralDisplayName: "consumingCrates",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAppCrateUsesPipeline = defineLink({
-  apiName: "appCrateUsesPipeline",
+export const linkOwnsRenderingPipeline = defineLink({
+  apiName: "ownsRenderingPipeline",
   one: {
     object: objKamiAppCrate,
     metadata: {
@@ -275,19 +342,42 @@ export const linkAppCrateUsesPipeline = defineLink({
   toMany: {
     object: objRenderingPipeline,
     metadata: {
-      apiName: "usedByApps",
-      displayName: "usedByApps",
-      pluralDisplayName: "usedByApps",
+      apiName: "owningCrate",
+      displayName: "owningCrate",
+      pluralDisplayName: "owningCrate",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAnimekaSheetBelongsToApp = defineLink({
-  apiName: "animekaSheetBelongsToApp",
+export const linkContainsTerrainModule = defineLink({
+  apiName: "containsTerrainModule",
   one: {
-    object: objAnimekaTimelineSheet,
+    object: objKamiAppCrate,
+    metadata: {
+      apiName: "terrainModules",
+      displayName: "terrainModules",
+      pluralDisplayName: "terrainModules",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSpatialTerrainModule,
+    metadata: {
+      apiName: "containingCrate",
+      displayName: "containingCrate",
+      pluralDisplayName: "containingCrate",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAuthoredOnSheet = defineLink({
+  apiName: "authoredOnSheet",
+  one: {
+    object: objKamiAppCrate,
     metadata: {
       apiName: "timelineSheets",
       displayName: "timelineSheets",
@@ -296,51 +386,74 @@ export const linkAnimekaSheetBelongsToApp = defineLink({
     },
   },
   toMany: {
-    object: objKamiAppCrate,
+    object: objAnimekaTimelineSheet,
     metadata: {
-      apiName: "parentApp",
-      displayName: "parentApp",
-      pluralDisplayName: "parentApp",
+      apiName: "authoringCrate",
+      displayName: "authoringCrate",
+      pluralDisplayName: "authoringCrate",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTerrainModuleFeedsPipeline = defineLink({
-  apiName: "terrainModuleFeedsPipeline",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kamiAppsOntologyToRepositoryAnchor",
   one: {
-    object: objSpatialTerrainModule,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "feedingPipelines",
-      displayName: "feedingPipelines",
-      pluralDisplayName: "feedingPipelines",
+      apiName: "kamiAppsOntologyGovernedRecords",
+      displayName: "kamiAppsOntologyGovernedRecords",
+      pluralDisplayName: "kamiAppsOntologyGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRenderingPipeline,
+    object: objKamiAppCrate,
     metadata: {
-      apiName: "sourceModules",
-      displayName: "sourceModules",
-      pluralDisplayName: "sourceModules",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kamiAppsOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kamiAppsOntologyDomainItems",
+      displayName: "kamiAppsOntologyDomainItems",
+      pluralDisplayName: "kamiAppsOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKamiAppCrate,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterNewAppCrate = defineCreateObjectAction({
   objectType: objKamiAppCrate,
   apiName: "register-new-app-crate",
   displayName: "Register New App Crate",
-  description: "Registers a new Rust crate within the kami-apps workspace as a tracked product app.",
+  description: "Registers a new WASM product app crate into the kami-apps workspace ontology, validating edition and license fields.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     crateName: reqStr(),
-    workspacePath: reqStr(),
-    purpose: reqStr(),
+    workspaceVersion: reqStr(),
+    edition: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -353,32 +466,13 @@ export const actionDeprecateDeploymentSurface = defineCreateObjectAction({
   objectType: objDeploymentSurface,
   apiName: "deprecate-deployment-surface",
   displayName: "Deprecate Deployment Surface",
-  description: "Marks a service identity as deprecated while preserving compatibility metadata.",
+  description: "Marks a deployment surface as decommissioned and revokes its egress permission per ADR-2608130100.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     serviceIdentity: reqStr(),
-    status: reqStr(),
-    deploymentDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateEngineDependencyVersion = defineCreateObjectAction({
-  objectType: objEngineDependency,
-  apiName: "update-engine-dependency-version",
-  displayName: "Update Engine Dependency Version",
-  description: "Updates the version constraint or path for a Kami Engine crate dependency.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    dependencyName: reqStr(),
-    dependencyLevel: reqStr(),
-    versionConstraint: reqStr(),
+    provisionedAt: reqTs(),
+    isDecommissioned: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -391,32 +485,13 @@ export const actionPromoteRenderingPipelineTier = defineCreateObjectAction({
   objectType: objRenderingPipeline,
   apiName: "promote-rendering-pipeline-tier",
   displayName: "Promote Rendering Pipeline Tier",
-  description: "Elevates the performance classification of a rendering pipeline after optimization.",
+  description: "Advances a rendering pipeline to the next production tier, recording the promotion timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    pipelineName: reqStr(),
-    techniqueCategory: reqStr(),
-    performanceTier: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionLockAnimekaTimelineSheet = defineCreateObjectAction({
-  objectType: objAnimekaTimelineSheet,
-  apiName: "lock-animeka-timeline-sheet",
-  displayName: "Lock Animeka Timeline Sheet",
-  description: "Transitions an X-sheet or onion-skin timeline from review state to locked for final delivery.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sheetType: reqStr(),
-    frameCount: reqInt(),
-    editorState: reqStr(),
+    pipelineTier: reqStr(),
+    isPromoted: reqBool(),
+    frameBudgetMs: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -429,13 +504,51 @@ export const actionEnableTerrainStreaming = defineCreateObjectAction({
   objectType: objSpatialTerrainModule,
   apiName: "enable-terrain-streaming",
   displayName: "Enable Terrain Streaming",
-  description: "Activates progressive streaming for a spatial terrain module to support large-scale map rendering.",
+  description: "Activates terrain streaming for a spatial terrain module within kami-app-maps3d.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     moduleName: reqStr(),
+    streamingEnabled: reqBool(),
     tileResolution: reqInt(),
-    lodLevel: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionLockAnimekaTimelineSheet = defineCreateObjectAction({
+  objectType: objAnimekaTimelineSheet,
+  apiName: "lock-animeka-timeline-sheet",
+  displayName: "Lock Animeka Timeline Sheet",
+  description: "Locks an X-sheet timeline against further edits, preventing onion-skin modifications.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sheetName: reqStr(),
+    frameCount: reqInt(),
+    isLocked: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionUpdateEngineDependencyVersion = defineCreateObjectAction({
+  objectType: objEngineDependency,
+  apiName: "update-engine-dependency-version",
+  displayName: "Update Engine Dependency Version",
+  description: "Bumps the version constraint of an engine dependency to align with the kami-engine workspace.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    dependencyName: reqStr(),
+    versionConstraint: reqStr(),
+    isWorkspaceMirrored: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
