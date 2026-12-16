@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enableTerrainStreaming {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +47,35 @@ export namespace enableTerrainStreaming {
       nullable: false;
       type: 'string';
     };
-    isStreaming: {
-      displayName: 'IsStreaming';
+    lastStreamingToggle: {
+      displayName: 'LastStreamingToggle';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    lodLevel: {
-      displayName: 'LodLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      type: 'timestamp';
     };
     moduleName: {
       displayName: 'ModuleName';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    streamingEnabled: {
+      displayName: 'StreamingEnabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
     };
     tileResolution: {
       displayName: 'TileResolution';
@@ -80,9 +98,11 @@ export namespace enableTerrainStreaming {
   };
 
   /**
-   * Activates progressive streaming for a spatial terrain module to support large-scale map rendering.
+   * Activates terrain streaming for a spatial terrain module within kami-app-maps3d.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,11 +113,15 @@ export namespace enableTerrainStreaming {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isStreaming?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly lodLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly lastStreamingToggle?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly moduleName: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly streamingEnabled: ActionParam.PrimitiveType<'boolean'>;
 
     readonly tileResolution: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +133,7 @@ export namespace enableTerrainStreaming {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates progressive streaming for a spatial terrain module to support large-scale map rendering.
+     * Activates terrain streaming for a spatial terrain module within kami-app-maps3d.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enableTerrainStreaming.Params,
@@ -124,20 +148,23 @@ export namespace enableTerrainStreaming {
 }
 
 /**
- * Activates progressive streaming for a spatial terrain module to support large-scale map rendering.
+ * Activates terrain streaming for a spatial terrain module within kami-app-maps3d.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isStreaming]
- * @param {ActionParam.PrimitiveType<"integer">} lodLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastStreamingToggle]
  * @param {ActionParam.PrimitiveType<"string">} moduleName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} streamingEnabled
  * @param {ActionParam.PrimitiveType<"integer">} tileResolution
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace enableTerrainStreaming {
 export interface enableTerrainStreaming extends ActionDefinition<enableTerrainStreaming.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enableTerrainStreaming';
-    description: 'Activates progressive streaming for a spatial terrain module to support large-scale map rendering.';
+    description: 'Activates terrain streaming for a spatial terrain module within kami-app-maps3d.';
     displayName: 'Enable Terrain Streaming';
     modifiedEntities: {
       SpatialTerrainModule: {

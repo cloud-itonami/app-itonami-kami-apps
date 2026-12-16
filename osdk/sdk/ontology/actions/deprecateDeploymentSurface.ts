@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deprecateDeploymentSurface {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    deploymentDate: {
-      displayName: 'DeploymentDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,14 +47,32 @@ export namespace deprecateDeploymentSurface {
       nullable: false;
       type: 'string';
     };
-    serviceIdentity: {
-      displayName: 'ServiceIdentity';
+    isDecommissioned: {
+      displayName: 'IsDecommissioned';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    provisionedAt: {
+      displayName: 'ProvisionedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    serviceIdentity: {
+      displayName: 'ServiceIdentity';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -74,12 +92,12 @@ export namespace deprecateDeploymentSurface {
   };
 
   /**
-   * Marks a service identity as deprecated while preserving compatibility metadata.
+   * Marks a deployment surface as decommissioned and revokes its egress permission per ADR-2608130100.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly deploymentDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -89,9 +107,15 @@ export namespace deprecateDeploymentSurface {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly serviceIdentity: ActionParam.PrimitiveType<'string'>;
+    readonly isDecommissioned: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provisionedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly serviceIdentity: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace deprecateDeploymentSurface {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a service identity as deprecated while preserving compatibility metadata.
+     * Marks a deployment surface as decommissioned and revokes its egress permission per ADR-2608130100.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deprecateDeploymentSurface.Params,
@@ -116,27 +140,30 @@ export namespace deprecateDeploymentSurface {
 }
 
 /**
- * Marks a service identity as deprecated while preserving compatibility metadata.
+ * Marks a deployment surface as decommissioned and revokes its egress permission per ADR-2608130100.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} deploymentDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isDecommissioned
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} provisionedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} serviceIdentity
- * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deprecateDeploymentSurface extends ActionDefinition<deprecateDeploymentSurface.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deprecateDeploymentSurface';
-    description: 'Marks a service identity as deprecated while preserving compatibility metadata.';
+    description: 'Marks a deployment surface as decommissioned and revokes its egress permission per ADR-2608130100.';
     displayName: 'Deprecate Deployment Surface';
     modifiedEntities: {
       DeploymentSurface: {

@@ -17,34 +17,39 @@ import type {
 
 export namespace AnimekaTimelineSheet {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'editorState'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'frameCount'
     | 'governanceStatus'
-    | 'sheetType'
+    | 'isLocked'
+    | 'lockedAt'
+    | 'onionSkinEnabled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sheetName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly timelineSheets: KamiAppCrate.ObjectSet;
+    readonly authoringCrate: $SingleLinkAccessor<KamiAppCrate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EditorState'
+     *   display name: 'CreatedAt'
      */
-    readonly editorState: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +83,39 @@ export namespace AnimekaTimelineSheet {
     /**
      *   property status: active
      *
-     *   display name: 'SheetType'
+     *   display name: 'IsLocked'
      */
-    readonly sheetType: $PropType['string'] | undefined;
+    readonly isLocked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LockedAt'
+     */
+    readonly lockedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OnionSkinEnabled'
+     */
+    readonly onionSkinEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SheetName'
+     */
+    readonly sheetName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +158,7 @@ export interface AnimekaTimelineSheet extends $ObjectTypeDefinition {
     strictProps: AnimekaTimelineSheet.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AnimekaTimelineSheet';
-    description: 'An X-sheet or onion-skin timeline artifact used in the animeka-timeline editor.';
+    description: 'An X-sheet and onion-skin timeline editing surface used by kami-app-animeka-timeline for animation keyframe authoring.';
     displayName: 'Animeka Timeline Sheet';
     icon: {
       type: 'blueprint';
@@ -132,13 +167,13 @@ export interface AnimekaTimelineSheet extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      timelineSheets: $ObjectMetadata.Link<KamiAppCrate, true>;
+      authoringCrate: $ObjectMetadata.Link<KamiAppCrate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,15 +182,15 @@ export interface AnimekaTimelineSheet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EditorState'
+       *   display name: 'CreatedAt'
        */
-      editorState: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +224,39 @@ export interface AnimekaTimelineSheet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SheetType'
+       *   display name: 'IsLocked'
        */
-      sheetType: $PropertyDef<'string', 'nullable', 'single'>;
+      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LockedAt'
+       */
+      lockedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OnionSkinEnabled'
+       */
+      onionSkinEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SheetName'
+       */
+      sheetName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

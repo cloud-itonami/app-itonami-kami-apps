@@ -17,34 +17,38 @@ import type {
 
 export namespace EngineDependency {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dependencyLevel'
     | 'dependencyName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isWorkspaceMirrored'
+    | 'lastSyncedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'versionConstraint';
 
   export interface Links {
-    readonly dependentApps: $SingleLinkAccessor<KamiAppCrate>;
+    readonly consumingCrates: $SingleLinkAccessor<KamiAppCrate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DependencyLevel'
+     *   display name: 'CreatedAt'
      */
-    readonly dependencyLevel: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +79,30 @@ export namespace EngineDependency {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsWorkspaceMirrored'
+     */
+    readonly isWorkspaceMirrored: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastSyncedAt'
+     */
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface EngineDependency extends $ObjectTypeDefinition {
     strictProps: EngineDependency.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EngineDependency';
-    description: 'A Kami Engine crate or module that a product app depends on via path dependency.';
+    description: 'An external or internal crate dependency consumed by a Kami App Crate, tracked for version alignment with the kami-engine workspace.';
     displayName: 'Engine Dependency';
     icon: {
       type: 'blueprint';
@@ -132,13 +160,13 @@ export interface EngineDependency extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dependentApps: $ObjectMetadata.Link<KamiAppCrate, false>;
+      consumingCrates: $ObjectMetadata.Link<KamiAppCrate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,15 +175,15 @@ export interface EngineDependency extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DependencyLevel'
+       *   display name: 'CreatedAt'
        */
-      dependencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +214,30 @@ export interface EngineDependency extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsWorkspaceMirrored'
+       */
+      isWorkspaceMirrored: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastSyncedAt'
+       */
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

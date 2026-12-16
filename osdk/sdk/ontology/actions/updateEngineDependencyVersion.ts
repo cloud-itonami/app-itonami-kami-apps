@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateEngineDependencyVersion {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    dependencyLevel: {
-      displayName: 'DependencyLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     dependencyName: {
       displayName: 'DependencyName';
@@ -53,6 +53,30 @@ export namespace updateEngineDependencyVersion {
       nullable: false;
       type: 'string';
     };
+    isWorkspaceMirrored: {
+      displayName: 'IsWorkspaceMirrored';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    lastSyncedAt: {
+      displayName: 'LastSyncedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -74,12 +98,12 @@ export namespace updateEngineDependencyVersion {
   };
 
   /**
-   * Updates the version constraint or path for a Kami Engine crate dependency.
+   * Bumps the version constraint of an engine dependency to align with the kami-engine workspace.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly dependencyLevel: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly dependencyName: ActionParam.PrimitiveType<'string'>;
 
@@ -91,6 +115,14 @@ export namespace updateEngineDependencyVersion {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isWorkspaceMirrored: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -101,7 +133,7 @@ export namespace updateEngineDependencyVersion {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the version constraint or path for a Kami Engine crate dependency.
+     * Bumps the version constraint of an engine dependency to align with the kami-engine workspace.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateEngineDependencyVersion.Params,
@@ -116,19 +148,23 @@ export namespace updateEngineDependencyVersion {
 }
 
 /**
- * Updates the version constraint or path for a Kami Engine crate dependency.
+ * Bumps the version constraint of an engine dependency to align with the kami-engine workspace.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} dependencyLevel
  * @param {ActionParam.PrimitiveType<"string">} dependencyName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isWorkspaceMirrored
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} versionConstraint
@@ -136,7 +172,7 @@ export namespace updateEngineDependencyVersion {
 export interface updateEngineDependencyVersion extends ActionDefinition<updateEngineDependencyVersion.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateEngineDependencyVersion';
-    description: 'Updates the version constraint or path for a Kami Engine crate dependency.';
+    description: 'Bumps the version constraint of an engine dependency to align with the kami-engine workspace.';
     displayName: 'Update Engine Dependency Version';
     modifiedEntities: {
       EngineDependency: {
